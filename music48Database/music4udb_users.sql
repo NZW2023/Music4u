@@ -1,0 +1,59 @@
+CREATE DATABASE  IF NOT EXISTS `music4udb` /*!40100 DEFAULT CHARACTER SET utf8mb4 COLLATE utf8mb4_0900_ai_ci */ /*!80016 DEFAULT ENCRYPTION='N' */;
+USE `music4udb`;
+-- MySQL dump 10.13  Distrib 8.0.36, for Win64 (x86_64)
+--
+-- Host: localhost    Database: music4udb
+-- ------------------------------------------------------
+-- Server version	8.0.37
+
+/*!40101 SET @OLD_CHARACTER_SET_CLIENT=@@CHARACTER_SET_CLIENT */;
+/*!40101 SET @OLD_CHARACTER_SET_RESULTS=@@CHARACTER_SET_RESULTS */;
+/*!40101 SET @OLD_COLLATION_CONNECTION=@@COLLATION_CONNECTION */;
+/*!50503 SET NAMES utf8 */;
+/*!40103 SET @OLD_TIME_ZONE=@@TIME_ZONE */;
+/*!40103 SET TIME_ZONE='+00:00' */;
+/*!40014 SET @OLD_UNIQUE_CHECKS=@@UNIQUE_CHECKS, UNIQUE_CHECKS=0 */;
+/*!40014 SET @OLD_FOREIGN_KEY_CHECKS=@@FOREIGN_KEY_CHECKS, FOREIGN_KEY_CHECKS=0 */;
+/*!40101 SET @OLD_SQL_MODE=@@SQL_MODE, SQL_MODE='NO_AUTO_VALUE_ON_ZERO' */;
+/*!40111 SET @OLD_SQL_NOTES=@@SQL_NOTES, SQL_NOTES=0 */;
+
+--
+-- Table structure for table `users`
+--
+
+DROP TABLE IF EXISTS `users`;
+/*!40101 SET @saved_cs_client     = @@character_set_client */;
+/*!50503 SET character_set_client = utf8mb4 */;
+CREATE TABLE `users` (
+  `id` bigint NOT NULL AUTO_INCREMENT,
+  `name` varchar(255) NOT NULL,
+  `email` varchar(255) NOT NULL,
+  `password` text NOT NULL,
+  `role` varchar(255) NOT NULL,
+  `enable` tinyint NOT NULL,
+  `delete_date` date DEFAULT NULL,
+  PRIMARY KEY (`id`)
+) ENGINE=InnoDB AUTO_INCREMENT=8 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
+/*!40101 SET character_set_client = @saved_cs_client */;
+
+--
+-- Dumping data for table `users`
+--
+
+LOCK TABLES `users` WRITE;
+/*!40000 ALTER TABLE `users` DISABLE KEYS */;
+INSERT INTO `users` VALUES (3,'admin','admin@gmail.com','1000:dba52b671ad126841ea6a94ae34ffff8:3aad4d807d5a4a20f31813e722fed25c38c0fda623c1c90bc802fb7e6e63d0989e87bab631065b3aaaf3a97eb2b7a075fbd9e05eddb4972cabe8d3a73fbc4216','admin',1,NULL),(4,'nzw','nzw@gmail.com','1000:e1c8caa578bb86df8e190a0432a63df5:ede0d28940b41e18e69b0c0bafefce4ef2efcea7d7dbd1254bbd0ab22a6d3e1f0d82c4c49024b4b8d0c1a3166e0abfb888f42eecf9471117410f99edfe9aa11f','user',1,NULL),(5,'AungAung','aungaung@gmail.com','1000:66fb221a6d7d7780a38da72b959555e6:e3b4ba9219c0b5c431f97f3134e42d015301bc4d864a5c8df0185617f80c6b3624a56743f7dde5ecf4164fc16aa19365b727e4faaf07f88239806b013fe47658','user',1,NULL),(6,'NineNine','ninenine@gmail.com','1000:a7df9205d4848fb77976c34ebd2bd2e1:572e9d5d5bb72571694ffead0f3bb4752b880ceb3276a4c26075ebf06e493f6aaa8c864777ec0baf434780b614b8c898eabaff236ae932d2e72964fe442cc06c','user',1,NULL),(7,'Ninn Ninn','ninnninn@gmail.com','1000:62bbe5d66fddf0d41ba02ae32c2b0b68:dbd0cc55706ab8e95f85905ed2eb4b449e96868735b8dc071d997156b7cb7190f6314d9d54aacb4039c965266a152edc211f33622e31a83d4960e4dda0451ee0','user',1,NULL);
+/*!40000 ALTER TABLE `users` ENABLE KEYS */;
+UNLOCK TABLES;
+ALTER TABLE `users` ADD COLUMN IF NOT EXISTS `profile_image` varchar(255) DEFAULT NULL;
+/*!40103 SET TIME_ZONE=@OLD_TIME_ZONE */;
+
+/*!40101 SET SQL_MODE=@OLD_SQL_MODE */;
+/*!40014 SET FOREIGN_KEY_CHECKS=@OLD_FOREIGN_KEY_CHECKS */;
+/*!40014 SET UNIQUE_CHECKS=@OLD_UNIQUE_CHECKS */;
+/*!40101 SET CHARACTER_SET_CLIENT=@OLD_CHARACTER_SET_CLIENT */;
+/*!40101 SET CHARACTER_SET_RESULTS=@OLD_CHARACTER_SET_RESULTS */;
+/*!40101 SET COLLATION_CONNECTION=@OLD_COLLATION_CONNECTION */;
+/*!40111 SET SQL_NOTES=@OLD_SQL_NOTES */;
+
+-- Dump completed on 2024-10-15 23:09:17
