@@ -51,6 +51,7 @@ UPLOAD_DIR="${UPLOAD_DIR:-/data/uploads}"
 mkdir -p "$UPLOAD_DIR/song/songFiles" "$UPLOAD_DIR/album/album_img" \
   "$UPLOAD_DIR/artist/artistImg" "$UPLOAD_DIR/user/profile-images"
 
+CATALINA_BASE="${CATALINA_BASE:-$CATALINA_HOME}"
 mkdir -p "$CATALINA_BASE/conf/Catalina/localhost"
 cat > "$CATALINA_BASE/conf/Catalina/localhost/ROOT.xml" <<EOF
 <?xml version="1.0" encoding="UTF-8"?>
