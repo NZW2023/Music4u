@@ -47,6 +47,7 @@ else
   JDBC_URL="jdbc:mysql://${DB_HOST}:${DB_PORT}/${DB_NAME}?useSSL=false&allowPublicKeyRetrieval=true&serverTimezone=UTC&characterEncoding=UTF-8"
 fi
 
+CATALINA_BASE="${CATALINA_BASE:-${CATALINA_HOME:-/usr/local/tomcat}}"
 UPLOAD_DIR="${UPLOAD_DIR:-/data/uploads}"
 mkdir -p "$UPLOAD_DIR/song/songFiles" "$UPLOAD_DIR/album/album_img" \
   "$UPLOAD_DIR/artist/artistImg" "$UPLOAD_DIR/user/profile-images"
