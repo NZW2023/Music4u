@@ -24,12 +24,7 @@ final class UploadStorage {
 			case "audio/mpeg" -> ".mp3";
 			default -> throw new ServletException("Unsupported uploaded file type.");
 		};
-		String realDirectory = context.getRealPath(webDirectory);
-		if (realDirectory == null) {
-			throw new ServletException("Upload directory is not available.");
-		}
-
-		Path directory = Paths.get(realDirectory).toAbsolutePath().normalize();
+		Path directory = resolveDirectory(context, webDirectory);
 		Files.createDirectories(directory);
 		String fileName = UUID.randomUUID() + extension;
 		Path destination = directory.resolve(fileName);
@@ -37,5 +32,27 @@ final class UploadStorage {
 			Files.copy(input, destination);
 		}
 		return fileName;
+	}
+
+	private static Path resolveDirectory(ServletContext context, String webDirectory)
+			throws ServletException {
+		String uploadRoot = System.getenv("UPLOAD_DIR");
+		if (uploadRoot == null || uploadRoot.isBlank()) {
+			String realDirectory = context.getRealPath(webDirectory);
+			if (realDirectory == null) {
+				throw new ServletException("Upload directory is not available.");
+			}
+			return Paths.get(realDirectory).toAbsolutePath().normalize();
+		}
+
+		String relative = webDirectory.startsWith("/template/")
+				? webDirectory.substring("/template/".length())
+				: webDirectory.replaceFirst("^/+", "");
+		Path root = Paths.get(uploadRoot).toAbsolutePath().normalize();
+		Path directory = root.resolve(relative).normalize();
+		if (!directory.startsWith(root)) {
+			throw new ServletException("Upload directory is not available.");
+		}
+		return directory;
 	}
 }
